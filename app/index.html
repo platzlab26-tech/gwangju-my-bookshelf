@@ -44,6 +44,9 @@ h1{font-family:'MaruBuri',serif;font-size:27px;line-height:1.3;letter-spacing:-.
 .x{position:absolute;top:8px;right:8px;width:46px;height:46px;display:grid;place-items:center}
 .x svg{width:20px;height:20px}
 .ok{font-size:15px;font-weight:800;color:var(--green-d);margin-bottom:12px}
+#bX{margin-top:16px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;max-height:42dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#bX p{font-size:16px;line-height:1.85;color:var(--ink);white-space:pre-line;margin:0}
+#bX small{display:block;margin-top:12px;font-size:13px;color:var(--ink2);text-align:right}
 #bkCv{width:100%;height:180px;display:block;margin:0 auto 14px}
 .bt{font-family:'MaruBuri',serif;font-size:25px;line-height:1.35}
 .bb{font-size:16px;font-weight:600;margin-top:6px}
@@ -96,6 +99,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:10px;width:27px;he
   <button class="x" data-x aria-label="닫기"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
   <p class="ok" id="bOk"></p><canvas id="bkCv"></canvas>
   <div class="bt" id="bT"></div><div class="bb" id="bB"></div><div class="ba" id="bA"></div>
+  <div id="bX" tabindex="0" aria-label="작품 본문" hidden><p id="bXT"></p><small id="bXS"></small></div>
   <div class="col"><button class="btn" data-x id="bGo">내 서가에서 보기</button></div>
 </div></div>
 
@@ -247,7 +251,8 @@ function openBook(id,mode,cb){
   $('#bOk').textContent= mode==='new'?'서가에 담았어요': mode==='dup'?'이미 서가에 있는 책이에요':'';
   $('#bOk').hidden=mode==='see';
   $('#bT').textContent=b.title; $('#bB').textContent=b.book?'『'+b.book+'』 수록':(b.note||''); $('#bB').hidden=!$('#bB').textContent;
-  $('#bA').textContent=b.author; $('#bGo').textContent=mode==='see'?'닫기':'내 서가에서 보기';
+  $('#bA').textContent=b.author;
+  $('#bXT').textContent=b.text||''; $('#bXS').textContent=b.src||''; $('#bX').hidden=!b.text; $('#bX').scrollTop=0; $('#bGo').textContent=mode==='see'?'닫기':'내 서가에서 보기';
   open('#bookOv',cb);
   const c=$('#bkCv'), g=c.getContext('2d'), d=Math.min(devicePixelRatio||1,3), w=c.clientWidth, h=c.clientHeight; c.width=w*d; c.height=h*d;
   const r=l.r, k=Math.min(h/(r[3]+8),w/(r[2]+8))*d; g.setTransform(k,0,0,k,(w*d-r[2]*k)/2-r[0]*k,(h*d-r[3]*k)/2-r[1]*k);
